@@ -7,8 +7,8 @@ Raw Subsurface `.ssrf` files can be 10+ MB (hundreds of thousands of per-second 
 
 ## How to Update the Website After New Dives
 
-1. Export or copy your latest `.ssrf` file from Subsurface into `context/aphillips196@gmail.com.ssrf` (or keep it anywhere on your computer).
-2. Run the processing script from the repository root (uses only Python 3 standard library — no `pip install` required):
+1. Export or copy your latest `.ssrf` file from Subsurface into the `context/` folder (or keep it anywhere on your computer).
+2. Run the processing script from the repository root (uses only Python 3 standard library — no `pip install` required); by default it automatically picks up the latest `.ssrf` file in `context/`:
 
 ```bash
 python3 tools/process_divelog.py

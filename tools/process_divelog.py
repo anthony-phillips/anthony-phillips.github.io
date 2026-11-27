@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_INPUT = REPO_ROOT / "context" / "aphillips196@gmail.com.ssrf"
+DEFAULT_INPUT_DIR = REPO_ROOT / "context"
 DEFAULT_JSON_OUT = REPO_ROOT / "data" / "dive-stats.json"
 DEFAULT_JS_OUT = REPO_ROOT / "data" / "dive-stats.js"
 
@@ -532,6 +532,18 @@ def parse_ssrf(input_path: Path) -> dict:
     }
 
 
+def find_default_input() -> Path | None:
+    """Return the most recently modified .ssrf file in context/, if present."""
+    if not DEFAULT_INPUT_DIR.exists():
+        return None
+    candidates = sorted(
+        DEFAULT_INPUT_DIR.glob("*.ssrf"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    return candidates[0] if candidates else None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Process a Subsurface (.ssrf) dive log for the Phillips Diving website."
@@ -539,8 +551,8 @@ def main() -> None:
     parser.add_argument(
         "input_file",
         nargs="?",
-        default=str(DEFAULT_INPUT),
-        help=f"Path to Subsurface .ssrf file (default: {DEFAULT_INPUT.relative_to(REPO_ROOT)})",
+        default=None,
+        help="Path to Subsurface .ssrf file (default: latest *.ssrf file in context/)",
     )
     parser.add_argument(
         "--json-out",
@@ -554,7 +566,12 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    input_path = Path(args.input_file)
+    input_path = Path(args.input_file) if args.input_file else find_default_input()
+    if input_path is None:
+        raise SystemExit(
+            "Error: No .ssrf file found in context/. Pass a path explicitly:\n"
+            "  python3 tools/process_divelog.py /path/to/divelog.ssrf"
+        )
     if not input_path.exists():
         raise SystemExit(f"Error: Input file not found: {input_path}")
 
