@@ -1,22 +1,204 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-   <title>Phillips Diving</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phillips Diving LLC | Southeast Michigan &amp; Great Lakes Scuba Diving</title>
+  <meta name="description" content="Phillips Diving LLC — Anthony Phillips, Southeast Michigan Divemaster with Motor City Scuba, technical diver, and Great Lakes shipwreck enthusiast.">
 
-   <!-- Google tag (gtag.js) -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-46MB9XW3GZ"></script>
-   <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46MB9XW3GZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-46MB9XW3GZ');
+  </script>
 
-      gtag('config', 'G-46MB9XW3GZ');
-   </script>
-
-   <link rel="stylesheet" href="style.css">
-   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <script src="script.js" defer></script>
 </head>
 <body>
-   <h1>Phillips Diving</h1>
-   <h2><a href="about.html">About Me</a></h2>
-   <h2>Contact me: <a href="mailto:anthony@phillipsdiving.com">anthony@phillipsdiving.com</a></h2>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Phillips Diving LLC Home">
+        <img class="brand-logo" src="images/logo_name_transparent_TM.png" alt="Phillips Diving">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="about.html">About Me</a>
+        <a class="nav-link" href="where-ive-been.html">Where I've Been</a>
+        <a class="btn btn--primary nav-cta" href="about.html#contact">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero hero--home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow--light">Phillips Diving LLC · Southeast Michigan</span>
+          <h1>Safety, Skill &amp; Great Lakes Diving.</h1>
+          <p class="hero-lead">
+            I'm Anthony Phillips—a Livonia-based Divemaster with Motor City Scuba, technical diver, and Great Lakes shipwreck enthusiast committed to helping local divers grow and have a blast underwater.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="about.html">
+              About Me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a class="btn btn--outline-light" href="mailto:anthony@phillipsdiving.com">
+              anthony@phillipsdiving.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Teaser -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="teaser-grid">
+          <div class="teaser-photo">
+            <img src="images/big_tony.jpg" alt="Anthony Phillips in his drysuit giving two thumbs up">
+          </div>
+          <div>
+            <span class="eyebrow">Meet Anthony Phillips</span>
+            <h2>Growing a Local Community of Quality Divers</h2>
+            <p>
+              With over 400 dives since 2021, I believe safety and fun are both musts—and the best way to achieve both is by continually improving your skills and diving alongside like-minded buddies.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Motor City Scuba Divemaster</span>
+              <span class="tag">400+ Dives</span>
+              <span class="tag">Technical &amp; Wreck Diver</span>
+              <span class="tag">New Cave Diver</span>
+            </div>
+            <a class="btn btn--navy" href="about.html">
+              Read More About Me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore & Roadmap -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Explore &amp; On the Horizon</span>
+          <h2>Dive Logs, Wrecks &amp; Interactive Features</h2>
+          <p>
+            Explore my interactive dive map and logbook analytics now—with more Great Lakes resources and tools on the way.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card card--interactive roadmap-card roadmap-card--live">
+            <div>
+              <span class="live-badge">Explore Now</span>
+              <h3>Where I've Been Map</h3>
+              <p>
+                An interactive map and condition breakdown charting 400+ logged dives across Great Lakes shipwrecks, quarries, mines, cenotes, and reefs.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn--navy" href="where-ive-been.html">
+                Open Dive Map &amp; Stats
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="card roadmap-card">
+            <div>
+              <span class="coming-soon-badge">Coming Soon</span>
+              <h3>Great Lakes Shipwrecks</h3>
+              <p>
+                Stories, profiles, and dive notes highlighting the historic shipwrecks that make local Great Lakes diving so unforgettable.
+              </p>
+            </div>
+          </article>
+
+          <article class="card roadmap-card">
+            <div>
+              <span class="coming-soon-badge">Coming Soon</span>
+              <h3>Diving Simulator Game</h3>
+              <p>
+                An interactive web-based diving simulator built for fun—and a little buoyancy and dive-planning challenge from dry land.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-emblem">
+            <img src="images/logo_transparent_TM.png" alt="Phillips Diving Octopus Logo">
+          </div>
+          <div>
+            <div class="footer-brand-name">Phillips Diving LLC</div>
+            <p>Livonia &amp; Southeast Michigan · Technical, Great Lakes Shipwreck &amp; Community Diving.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="where-ive-been.html">Where I've Been</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:anthony@phillipsdiving.com">anthony@phillipsdiving.com</a></li>
+              <li><a href="https://motorcityscuba.com/staff/anthony-phillips" target="_blank" rel="noopener noreferrer">Motor City Scuba Profile</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Phillips Diving LLC. All rights reserved.</span>
+        <span>Affiliated Divemaster with Motor City Scuba · Not open to private jobs.</span>
+      </div>
+    </div>
+  </footer>
 </body>
+</html>
+
+</html>

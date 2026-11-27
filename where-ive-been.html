@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where I've Been | Phillips Diving LLC</title>
+  <meta name="description" content="Interactive dive map and underwater condition analytics from Anthony Phillips' Subsurface dive log — Great Lakes shipwrecks, quarries, cenotes, and reefs.">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46MB9XW3GZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-46MB9XW3GZ');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="data/dive-stats.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="where-ive-been.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Phillips Diving LLC Home">
+        <img class="brand-logo" src="images/logo_name_transparent_TM.png" alt="Phillips Diving">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About Me</a>
+        <a class="nav-link" href="where-ive-been.html" aria-current="page">Where I've Been</a>
+        <a class="btn btn--primary nav-cta" href="about.html#contact">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="hero hero--page">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow--light">Dive Log &amp; Travels</span>
+          <h1>Where I've Been</h1>
+          <p class="hero-lead">
+            From ice-cold Michigan lakes and deep Great Lakes shipwrecks to flooded Missouri mines, Yucatan cenotes, and Caribbean walls—visualized directly from my dive log.
+          </p>
+        </div>
+
+        <div class="kpi-grid" aria-label="Dive log summary statistics">
+          <div class="kpi-card">
+            <span class="kpi-value" id="kpi-hours">—</span>
+            <span class="kpi-label" id="kpi-dives">Underwater Time</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="kpi-sites">—</span>
+            <span class="kpi-label" id="kpi-countries">Mapped Dive Sites</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="kpi-depth">—</span>
+            <span class="kpi-label">Deepest Logged Dive</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="kpi-temp">—</span>
+            <span class="kpi-label">Coldest Water Logged</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="kpi-helium">—</span>
+            <span class="kpi-label">Helium Consumed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dive Map Section -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-bar">
+          <div class="section-header section-header--compact">
+            <span class="eyebrow">Interactive Dive Map</span>
+            <h2>Sites Explored Across North America &amp; the Caribbean</h2>
+            <p>
+              Circle size reflects total underwater time spent at each location. Click any pin for site stats, or jump straight to a region below.
+            </p>
+          </div>
+
+          <div class="unit-switch" role="group" aria-label="Measurement units">
+            <button type="button" class="toggle-btn is-active" data-unit="imperial" aria-pressed="true">Imperial (ft / °F)</button>
+            <button type="button" class="toggle-btn" data-unit="metric" aria-pressed="false">Metric (m / °C)</button>
+          </div>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="region-pills" role="group" aria-label="Zoom map to region">
+            <button type="button" class="pill-btn is-active" data-region="all">All Locations</button>
+            <button type="button" class="pill-btn" data-region="great-lakes">Great Lakes &amp; Midwest</button>
+            <button type="button" class="pill-btn" data-region="florida-caribbean">Florida &amp; Caribbean</button>
+            <button type="button" class="pill-btn" data-region="cenotes">Yucatan Cenotes</button>
+          </div>
+
+          <div class="map-legend" aria-label="Map legend">
+            <span class="legend-item">
+              <span class="legend-dot legend-dot--fresh"></span>
+              Freshwater
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot legend-dot--salt"></span>
+              Saltwater
+            </span>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div id="dive-map" class="dive-map" role="region" aria-label="Interactive map of dive locations"></div>
+        </div>
+
+        <!-- Site Directory (Collapsible, collapsed by default) -->
+        <details class="directory-details">
+          <summary class="directory-summary">
+            <div class="directory-summary__text">
+              <h3>Dive Site Breakdown <span id="directory-count" class="count-pill"></span></h3>
+              <p>Expand to browse all locations and jump to any pin on the map.</p>
+            </div>
+            <span class="directory-summary__action" aria-hidden="true">
+              <span class="label-closed">Show Sites</span>
+              <span class="label-open">Hide Sites</span>
+              <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="directory-body">
+            <div class="directory-filter-bar">
+              <div class="region-pills" role="group" aria-label="Filter dive sites by water type">
+                <button type="button" class="pill-btn is-active" data-site-filter="all">All Sites</button>
+                <button type="button" class="pill-btn" data-site-filter="freshwater">Freshwater</button>
+                <button type="button" class="pill-btn" data-site-filter="saltwater">Saltwater</button>
+              </div>
+            </div>
+
+            <div id="site-directory" class="site-directory" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Conditions Visualizations -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-bar">
+          <div class="section-header section-header--compact">
+            <span class="eyebrow">Underwater Conditions</span>
+            <h2>Time Spent Underwater by Condition</h2>
+            <p>
+              Breakdown of total bottom time across minimum water temperature, maximum depth, freshwater vs. saltwater, and day vs. night diving.
+            </p>
+          </div>
+
+          <div class="controls-cluster">
+            <div class="unit-switch" role="group" aria-label="Chart metric">
+              <button type="button" class="toggle-btn is-active" data-metric="hours" aria-pressed="true">Hours Underwater</button>
+              <button type="button" class="toggle-btn" data-metric="dives" aria-pressed="false">Dive Count</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Min Temperature Histogram -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>Minimum Water Temperature</h3>
+                <p id="temp-insight" class="chart-insight">Loading temperature distribution…</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-temp" aria-label="Histogram of underwater time by minimum water temperature"></canvas>
+            </div>
+          </article>
+
+          <!-- Max Depth Histogram -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>Maximum Depth</h3>
+                <p id="depth-insight" class="chart-insight">Loading depth distribution…</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-depth" aria-label="Histogram of underwater time by maximum depth"></canvas>
+            </div>
+          </article>
+
+          <!-- Dive Duration Histogram -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>By Duration</h3>
+                <p id="duration-insight" class="chart-insight">Loading duration distribution…</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-duration" aria-label="Histogram of underwater time and dive count by duration"></canvas>
+            </div>
+          </article>
+
+          <!-- Overall Gas Consumption & Total Helium -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>Overall Gas Consumption</h3>
+                <p id="gas-insight" class="chart-insight">Loading gas breakdown…</p>
+              </div>
+            </div>
+
+            <div class="helium-callout" aria-label="Total helium consumed">
+              <div class="helium-callout__label">
+                <span class="helium-tag">He</span>
+                <div>
+                  <strong>Total Helium (cuft)</strong>
+                  <span id="helium-detail">Loading helium total…</span>
+                </div>
+              </div>
+              <span id="helium-value" class="helium-callout__value">—</span>
+            </div>
+
+            <div class="donut-layout donut-layout--gas">
+              <div class="chart-canvas-wrap chart-canvas-wrap--donut">
+                <canvas id="chart-gas" aria-label="Pie chart of overall gas consumption across air, nitrox, 100% O2, and trimix"></canvas>
+              </div>
+              <div id="gas-breakdown" class="donut-stats donut-stats--compact"></div>
+            </div>
+          </article>
+
+          <!-- Freshwater vs Saltwater Donut -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>Freshwater vs. Saltwater</h3>
+                <p id="water-insight" class="chart-insight">Loading water type breakdown…</p>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div class="chart-canvas-wrap chart-canvas-wrap--donut">
+                <canvas id="chart-water" aria-label="Pie chart of underwater time in freshwater versus saltwater"></canvas>
+              </div>
+              <div id="water-breakdown" class="donut-stats"></div>
+            </div>
+          </article>
+
+          <!-- Day vs Night Donut -->
+          <article class="card chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3>Day vs. Night</h3>
+                <p id="daynight-insight" class="chart-insight">Loading day and night breakdown…</p>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div class="chart-canvas-wrap chart-canvas-wrap--donut">
+                <canvas id="chart-daynight" aria-label="Pie chart of underwater time during day versus night"></canvas>
+              </div>
+              <div id="daynight-breakdown" class="donut-stats"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Yearly Activity Bar Chart -->
+        <article class="card chart-card chart-card--wide">
+          <div class="chart-card__head">
+            <div>
+              <h3>Underwater Time by Year</h3>
+              <p id="year-insight" class="chart-insight">Year-over-year freshwater and saltwater diving since 2021.</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-wrap--wide">
+            <canvas id="chart-year" aria-label="Stacked bar chart of underwater time per year"></canvas>
+          </div>
+        </article>
+
+        <p id="log-footnote" class="log-footnote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-emblem">
+            <img src="images/logo_transparent_TM.png" alt="Phillips Diving Octopus Logo">
+          </div>
+          <div>
+            <div class="footer-brand-name">Phillips Diving LLC</div>
+            <p>Livonia &amp; Southeast Michigan · Technical, Great Lakes Shipwreck &amp; Community Diving.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="where-ive-been.html">Where I've Been</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:anthony@phillipsdiving.com">anthony@phillipsdiving.com</a></li>
+              <li><a href="https://motorcityscuba.com/staff/anthony-phillips" target="_blank" rel="noopener noreferrer">Motor City Scuba Profile</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Phillips Diving LLC. All rights reserved.</span>
+        <span>Affiliated Divemaster with Motor City Scuba · Not open to private jobs.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
