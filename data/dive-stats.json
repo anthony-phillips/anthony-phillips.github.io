@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-27T18:15:14Z",
+  "generatedAt": "2026-11-27T21:23:40Z",
   "summary": {
-    "totalDives": 403,
-    "totalMinutes": 17429.4,
-    "totalHours": 290.5,
-    "siteCount": 26,
+    "totalDives": 432,
+    "totalMinutes": 19102.7,
+    "totalHours": 318.4,
+    "siteCount": 27,
     "countryCount": 6,
     "countries": [
       "Bahamas",
@@ -16,51 +16,51 @@
     ],
     "maxDepthM": 66.84,
     "minTempC": 0.0,
-    "totalHeliumCuft": 1123.5,
+    "totalHeliumCuft": 1546.6,
     "firstDiveDate": "2021-09-25",
-    "lastDiveDate": "2026-05-24"
+    "lastDiveDate": "2026-11-19"
   },
   "gasConsumption": {
-    "totalCuft": 21240.7,
-    "totalLiters": 601469.0,
-    "totalHeliumCuft": 1123.5,
-    "totalHeliumLiters": 31815.0,
-    "measuredHeliumCuft": 1061.5,
-    "estimatedHeliumCuft": 62.0,
-    "medianSacLpm": 14.77,
-    "medianSacCuftMin": 0.52,
+    "totalCuft": 24079.6,
+    "totalLiters": 681858.0,
+    "totalHeliumCuft": 1546.6,
+    "totalHeliumLiters": 43796.0,
+    "measuredHeliumCuft": 1484.0,
+    "estimatedHeliumCuft": 62.7,
+    "medianSacLpm": 14.93,
+    "medianSacCuftMin": 0.53,
     "categories": {
       "air": {
-        "cuft": 13046.4,
-        "liters": 369434.0,
-        "measuredCuft": 7073.7,
-        "estimatedCuft": 5972.8,
-        "hours": 200.8,
-        "dives": 292
+        "cuft": 14381.4,
+        "liters": 407235.0,
+        "measuredCuft": 8345.9,
+        "estimatedCuft": 6035.4,
+        "hours": 217.6,
+        "dives": 311
       },
       "nitrox": {
-        "cuft": 4099.7,
-        "liters": 116091.0,
-        "measuredCuft": 1342.9,
-        "estimatedCuft": 2756.9,
-        "hours": 60.9,
-        "dives": 113
+        "cuft": 4350.6,
+        "liters": 123196.0,
+        "measuredCuft": 1429.4,
+        "estimatedCuft": 2921.3,
+        "hours": 63.6,
+        "dives": 124
       },
       "O2": {
-        "cuft": 639.8,
-        "liters": 18117.0,
+        "cuft": 804.6,
+        "liters": 22784.0,
         "measuredCuft": 0.0,
-        "estimatedCuft": 639.8,
-        "hours": 13.9,
-        "dives": 90
+        "estimatedCuft": 804.6,
+        "hours": 17.3,
+        "dives": 103
       },
       "trimix": {
-        "cuft": 3454.7,
-        "liters": 97827.0,
-        "measuredCuft": 3096.1,
-        "estimatedCuft": 358.6,
-        "hours": 27.3,
-        "dives": 36
+        "cuft": 4543.0,
+        "liters": 128644.0,
+        "measuredCuft": 4180.6,
+        "estimatedCuft": 362.4,
+        "hours": 33.5,
+        "dives": 45
       }
     }
   },
@@ -72,15 +72,14 @@
       "lng": -83.446691,
       "country": "USA",
       "description": "Local dive site for MCS Thursday night dives",
-      "diveCount": 106,
-      "totalMinutes": 4438.1,
+      "diveCount": 111,
+      "totalMinutes": 4718.8,
       "maxDepthM": 21.43,
       "minTempC": 0.0,
       "waterType": "freshwater",
       "firstDate": "2021-10-14",
-      "lastDate": "2026-05-21",
+      "lastDate": "2026-11-19",
       "topTags": [
-        "Low Visibility",
         "Malfunction"
       ]
     },
@@ -91,16 +90,14 @@
       "lng": -83.935625,
       "country": "USA",
       "description": "",
-      "diveCount": 43,
-      "totalMinutes": 2110.7,
+      "diveCount": 47,
+      "totalMinutes": 2393.0,
       "maxDepthM": 41.12,
       "minTempC": 3.33,
       "waterType": "freshwater",
       "firstDate": "2022-10-08",
-      "lastDate": "2026-03-22",
-      "topTags": [
-        "Narcosis"
-      ]
+      "lastDate": "2026-10-11",
+      "topTags": []
     },
     {
       "id": "a297547e",
@@ -109,29 +106,13 @@
       "lng": -83.723922,
       "country": "USA",
       "description": "Dive site for training dives",
-      "diveCount": 48,
-      "totalMinutes": 1656.7,
+      "diveCount": 56,
+      "totalMinutes": 1966.5,
       "maxDepthM": 12.38,
       "minTempC": 5.0,
       "waterType": "freshwater",
       "firstDate": "2021-09-25",
-      "lastDate": "2025-10-02",
-      "topTags": []
-    },
-    {
-      "id": "492e3d9",
-      "name": "White Star Quarry",
-      "lat": 41.370629,
-      "lng": -83.315703,
-      "country": "USA",
-      "description": "Popular dive site SE of Toledo with many sunken objects",
-      "diveCount": 39,
-      "totalMinutes": 1535.5,
-      "maxDepthM": 22.16,
-      "minTempC": 4.44,
-      "waterType": "freshwater",
-      "firstDate": "2021-09-26",
-      "lastDate": "2025-12-21",
+      "lastDate": "2026-10-03",
       "topTags": []
     },
     {
@@ -141,19 +122,35 @@
       "lng": -82.538807,
       "country": "USA",
       "description": "Wreck diving charters",
-      "diveCount": 45,
-      "totalMinutes": 1514.0,
+      "diveCount": 51,
+      "totalMinutes": 1780.7,
       "maxDepthM": 36.31,
       "minTempC": 3.89,
       "waterType": "freshwater",
       "firstDate": "2022-06-11",
-      "lastDate": "2026-05-03",
+      "lastDate": "2026-09-27",
       "topTags": [
         "Regina",
+        "North Star",
         "Colonel A.B. Williams",
-        "New York",
-        "North Star"
+        "New York"
       ]
+    },
+    {
+      "id": "492e3d9",
+      "name": "White Star Quarry",
+      "lat": 41.370629,
+      "lng": -83.315703,
+      "country": "USA",
+      "description": "Popular dive site SE of Toledo with many sunken objects",
+      "diveCount": 41,
+      "totalMinutes": 1592.4,
+      "maxDepthM": 22.16,
+      "minTempC": 4.44,
+      "waterType": "freshwater",
+      "firstDate": "2021-09-26",
+      "lastDate": "2026-10-04",
+      "topTags": []
     },
     {
       "id": "a2975480",
@@ -170,6 +167,27 @@
       "firstDate": "2021-12-05",
       "lastDate": "2021-12-10",
       "topTags": []
+    },
+    {
+      "id": "fd08a3d0",
+      "name": "Presque Isle",
+      "lat": 45.341635,
+      "lng": -83.486001,
+      "country": "USA",
+      "description": "",
+      "diveCount": 9,
+      "totalMinutes": 744.8,
+      "maxDepthM": 60.75,
+      "minTempC": 2.78,
+      "waterType": "freshwater",
+      "firstDate": "2024-06-26",
+      "lastDate": "2026-06-07",
+      "topTags": [
+        "Florida",
+        "Typo",
+        "Cornelia B. Windiate",
+        "Norman"
+      ]
     },
     {
       "id": "f63422f5",
@@ -225,24 +243,24 @@
       ]
     },
     {
-      "id": "fd08a3d0",
-      "name": "Presque Isle",
-      "lat": 45.341635,
-      "lng": -83.486001,
+      "id": "bbd76841",
+      "name": "Harbor Beach",
+      "lat": 43.855979,
+      "lng": -82.648564,
       "country": "USA",
       "description": "",
       "diveCount": 6,
-      "totalMinutes": 523.8,
-      "maxDepthM": 60.75,
+      "totalMinutes": 384.8,
+      "maxDepthM": 61.08,
       "minTempC": 3.33,
       "waterType": "freshwater",
-      "firstDate": "2024-06-26",
-      "lastDate": "2025-09-01",
+      "firstDate": "2023-06-14",
+      "lastDate": "2026-08-05",
       "topTags": [
-        "Typo",
-        "Florida",
-        "Cornelia B. Windiate",
-        "Norman"
+        "Dunderberg",
+        "Glenorchy",
+        "Philadelphia",
+        "Minnedosa"
       ]
     },
     {
@@ -267,6 +285,24 @@
       ]
     },
     {
+      "id": "f3757107",
+      "name": "Wiarton",
+      "lat": 44.792638,
+      "lng": -80.947551,
+      "country": "Canada",
+      "description": "",
+      "diveCount": 4,
+      "totalMinutes": 356.7,
+      "maxDepthM": 62.94,
+      "minTempC": 3.33,
+      "waterType": "freshwater",
+      "firstDate": "2025-08-23",
+      "lastDate": "2026-08-09",
+      "topTags": [
+        "Manasoo"
+      ]
+    },
+    {
       "id": "37a010dc",
       "name": "Key Largo",
       "lat": 25.003386,
@@ -281,44 +317,6 @@
       "firstDate": "2026-01-05",
       "lastDate": "2026-01-06",
       "topTags": []
-    },
-    {
-      "id": "bbd76841",
-      "name": "Harbor Beach",
-      "lat": 43.855979,
-      "lng": -82.648564,
-      "country": "USA",
-      "description": "",
-      "diveCount": 4,
-      "totalMinutes": 233.8,
-      "maxDepthM": 45.2,
-      "minTempC": 4.8,
-      "waterType": "freshwater",
-      "firstDate": "2023-06-14",
-      "lastDate": "2024-07-31",
-      "topTags": [
-        "Dunderberg",
-        "Philadelphia",
-        "Glenorchy"
-      ]
-    },
-    {
-      "id": "f3757107",
-      "name": "Wiarton",
-      "lat": 44.792638,
-      "lng": -80.947551,
-      "country": "Canada",
-      "description": "",
-      "diveCount": 2,
-      "totalMinutes": 181.0,
-      "maxDepthM": 62.51,
-      "minTempC": 3.33,
-      "waterType": "freshwater",
-      "firstDate": "2025-08-23",
-      "lastDate": "2025-08-24",
-      "topTags": [
-        "Manasoo"
-      ]
     },
     {
       "id": "a0e4a360",
@@ -512,6 +510,24 @@
       "lastDate": "2024-06-05",
       "topTags": [
         "Metropole"
+      ]
+    },
+    {
+      "id": "e11fe3b7",
+      "name": "Toronto",
+      "lat": 43.618806,
+      "lng": -79.478539,
+      "country": "Canada",
+      "description": "",
+      "diveCount": 1,
+      "totalMinutes": 48.8,
+      "maxDepthM": 41.12,
+      "minTempC": 4.44,
+      "waterType": "freshwater",
+      "firstDate": "2026-08-15",
+      "lastDate": "2026-08-15",
+      "topTags": [
+        "Lyman M. Davis"
       ]
     }
   ],
@@ -4514,7 +4530,7 @@
       "maxDepthM": 22.86,
       "minTempC": 7.22,
       "waterType": "freshwater",
-      "siteId": null
+      "siteId": "a2b73dc7"
     },
     {
       "date": "2026-05-24",
@@ -4524,7 +4540,7 @@
       "maxDepthM": 23.23,
       "minTempC": 7.22,
       "waterType": "freshwater",
-      "siteId": null
+      "siteId": "a2b73dc7"
     },
     {
       "date": "2026-05-24",
@@ -4534,7 +4550,7 @@
       "maxDepthM": 28.35,
       "minTempC": 6.11,
       "waterType": "freshwater",
-      "siteId": null
+      "siteId": "a2b73dc7"
     },
     {
       "date": "2026-05-24",
@@ -4544,7 +4560,297 @@
       "maxDepthM": 28.59,
       "minTempC": 6.11,
       "waterType": "freshwater",
-      "siteId": null
+      "siteId": "a2b73dc7"
+    },
+    {
+      "date": "2026-05-28",
+      "durationMin": 56.33,
+      "dayMin": 0.0,
+      "nightMin": 56.33,
+      "maxDepthM": 10.58,
+      "minTempC": 10.56,
+      "waterType": "freshwater",
+      "siteId": "2c33ea7d"
+    },
+    {
+      "date": "2026-06-03",
+      "durationMin": 68.17,
+      "dayMin": 68.17,
+      "nightMin": 0.0,
+      "maxDepthM": 61.08,
+      "minTempC": 3.33,
+      "waterType": "freshwater",
+      "siteId": "bbd76841"
+    },
+    {
+      "date": "2026-06-05",
+      "durationMin": 76.17,
+      "dayMin": 76.17,
+      "nightMin": 0.0,
+      "maxDepthM": 58.95,
+      "minTempC": 2.78,
+      "waterType": "freshwater",
+      "siteId": "fd08a3d0"
+    },
+    {
+      "date": "2026-06-06",
+      "durationMin": 77.5,
+      "dayMin": 77.5,
+      "nightMin": 0.0,
+      "maxDepthM": 51.82,
+      "minTempC": 2.78,
+      "waterType": "freshwater",
+      "siteId": "fd08a3d0"
+    },
+    {
+      "date": "2026-06-07",
+      "durationMin": 67.33,
+      "dayMin": 67.33,
+      "nightMin": 0.0,
+      "maxDepthM": 60.75,
+      "minTempC": 2.78,
+      "waterType": "freshwater",
+      "siteId": "fd08a3d0"
+    },
+    {
+      "date": "2026-07-08",
+      "durationMin": 90.83,
+      "dayMin": 90.83,
+      "nightMin": 0.0,
+      "maxDepthM": 23.65,
+      "minTempC": 6.11,
+      "waterType": "freshwater",
+      "siteId": "a2b73dc7"
+    },
+    {
+      "date": "2026-07-23",
+      "durationMin": 38.5,
+      "dayMin": 0.0,
+      "nightMin": 38.5,
+      "maxDepthM": 9.33,
+      "minTempC": 12.22,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-07-26",
+      "durationMin": 28.33,
+      "dayMin": 28.33,
+      "nightMin": 0.0,
+      "maxDepthM": 11.03,
+      "minTempC": 17.22,
+      "waterType": "freshwater",
+      "siteId": "25ae4f27"
+    },
+    {
+      "date": "2026-07-26",
+      "durationMin": 55.67,
+      "dayMin": 55.67,
+      "nightMin": 0.0,
+      "maxDepthM": 9.72,
+      "minTempC": 18.89,
+      "waterType": "freshwater",
+      "siteId": "25ae4f27"
+    },
+    {
+      "date": "2026-07-30",
+      "durationMin": 56.0,
+      "dayMin": 0.0,
+      "nightMin": 56.0,
+      "maxDepthM": 10.18,
+      "minTempC": 11.67,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-08-05",
+      "durationMin": 82.83,
+      "dayMin": 82.83,
+      "nightMin": 0.0,
+      "maxDepthM": 37.55,
+      "minTempC": 6.67,
+      "waterType": "freshwater",
+      "siteId": "bbd76841"
+    },
+    {
+      "date": "2026-08-08",
+      "durationMin": 90.5,
+      "dayMin": 90.5,
+      "nightMin": 0.0,
+      "maxDepthM": 61.33,
+      "minTempC": 3.33,
+      "waterType": "freshwater",
+      "siteId": "f3757107"
+    },
+    {
+      "date": "2026-08-09",
+      "durationMin": 85.17,
+      "dayMin": 85.17,
+      "nightMin": 0.0,
+      "maxDepthM": 62.94,
+      "minTempC": 3.33,
+      "waterType": "freshwater",
+      "siteId": "f3757107"
+    },
+    {
+      "date": "2026-08-15",
+      "durationMin": 48.83,
+      "dayMin": 48.83,
+      "nightMin": 0.0,
+      "maxDepthM": 41.12,
+      "minTempC": 4.44,
+      "waterType": "freshwater",
+      "siteId": "e11fe3b7"
+    },
+    {
+      "date": "2026-08-20",
+      "durationMin": 42.5,
+      "dayMin": 0.0,
+      "nightMin": 42.5,
+      "maxDepthM": 9.42,
+      "minTempC": 13.33,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-08-27",
+      "durationMin": 39.17,
+      "dayMin": 0.0,
+      "nightMin": 39.17,
+      "maxDepthM": 10.06,
+      "minTempC": 13.33,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-09-10",
+      "durationMin": 33.33,
+      "dayMin": 0.0,
+      "nightMin": 33.33,
+      "maxDepthM": 9.17,
+      "minTempC": 13.89,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-09-17",
+      "durationMin": 46.33,
+      "dayMin": 0.0,
+      "nightMin": 46.33,
+      "maxDepthM": 9.88,
+      "minTempC": 13.33,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-09-27",
+      "durationMin": 56.33,
+      "dayMin": 56.33,
+      "nightMin": 0.0,
+      "maxDepthM": 23.93,
+      "minTempC": 9.44,
+      "waterType": "freshwater",
+      "siteId": "a2b73dc7"
+    },
+    {
+      "date": "2026-10-03",
+      "durationMin": 31.5,
+      "dayMin": 31.5,
+      "nightMin": 0.0,
+      "maxDepthM": 7.62,
+      "minTempC": 17.22,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-10-03",
+      "durationMin": 22.5,
+      "dayMin": 22.5,
+      "nightMin": 0.0,
+      "maxDepthM": 7.44,
+      "minTempC": 17.22,
+      "waterType": "freshwater",
+      "siteId": "a297547e"
+    },
+    {
+      "date": "2026-10-04",
+      "durationMin": 28.67,
+      "dayMin": 28.67,
+      "nightMin": 0.0,
+      "maxDepthM": 6.95,
+      "minTempC": 20.0,
+      "waterType": "freshwater",
+      "siteId": "492e3d9"
+    },
+    {
+      "date": "2026-10-04",
+      "durationMin": 28.17,
+      "dayMin": 28.17,
+      "nightMin": 0.0,
+      "maxDepthM": 11.31,
+      "minTempC": 20.0,
+      "waterType": "freshwater",
+      "siteId": "492e3d9"
+    },
+    {
+      "date": "2026-10-10",
+      "durationMin": 75.5,
+      "dayMin": 75.5,
+      "nightMin": 0.0,
+      "maxDepthM": 36.85,
+      "minTempC": 3.89,
+      "waterType": "freshwater",
+      "siteId": "25ae4f27"
+    },
+    {
+      "date": "2026-10-11",
+      "durationMin": 122.83,
+      "dayMin": 122.83,
+      "nightMin": 0.0,
+      "maxDepthM": 39.08,
+      "minTempC": 3.89,
+      "waterType": "freshwater",
+      "siteId": "25ae4f27"
+    },
+    {
+      "date": "2026-10-22",
+      "durationMin": 50.0,
+      "dayMin": 0.0,
+      "nightMin": 50.0,
+      "maxDepthM": 12.65,
+      "minTempC": 12.78,
+      "waterType": "freshwater",
+      "siteId": "2c33ea7d"
+    },
+    {
+      "date": "2026-10-29",
+      "durationMin": 63.33,
+      "dayMin": 0.0,
+      "nightMin": 63.33,
+      "maxDepthM": 17.65,
+      "minTempC": 7.22,
+      "waterType": "freshwater",
+      "siteId": "2c33ea7d"
+    },
+    {
+      "date": "2026-11-05",
+      "durationMin": 63.67,
+      "dayMin": 0.0,
+      "nightMin": 63.67,
+      "maxDepthM": 11.49,
+      "minTempC": 13.33,
+      "waterType": "freshwater",
+      "siteId": "2c33ea7d"
+    },
+    {
+      "date": "2026-11-19",
+      "durationMin": 47.33,
+      "dayMin": 0.0,
+      "nightMin": 47.33,
+      "maxDepthM": 12.53,
+      "minTempC": 8.89,
+      "waterType": "freshwater",
+      "siteId": "2c33ea7d"
     }
   ]
 }
