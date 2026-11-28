@@ -12,8 +12,10 @@
     unit: "imperial", // "imperial" | "metric"
     metric: "hours",  // "hours" | "dives"
     siteFilter: "all",
+    activeRegion: "all",
     map: null,
     markersById: new Map(),
+    wreckCountsByPort: new Map(),
     allBounds: null,
     charts: {},
   };
@@ -26,9 +28,7 @@
 
   const COLORS = {
     fresh: "#166a87",
-    freshSoft: "rgba(22, 106, 135, 0.85)",
     salt: "#c41e3a",
-    saltSoft: "rgba(196, 30, 58, 0.85)",
     day: "#e59a24",
     night: "#0b1f3a",
     grid: "rgba(15, 23, 42, 0.08)",
@@ -49,11 +49,6 @@
       return `${Math.round(cToF(celsius))}°F`;
     }
     return `${celsius.toFixed(1)}°C`;
-  }
-
-  function formatHours(minutes) {
-    const hrs = minutes / 60;
-    return hrs >= 10 ? `${hrs.toFixed(1)} hrs` : `${hrs.toFixed(2)} hrs`;
   }
 
   function formatDateRange(firstDate, lastDate) {
@@ -89,7 +84,6 @@
     const elCountries = document.getElementById("kpi-countries");
     const elDepth = document.getElementById("kpi-depth");
     const elTemp = document.getElementById("kpi-temp");
-    const elHelium = document.getElementById("kpi-helium");
     const elDirCount = document.getElementById("directory-count");
     const elFootnote = document.getElementById("log-footnote");
 
@@ -99,9 +93,6 @@
     if (elCountries) elCountries.textContent = `${s.countryCount} countries & territories`;
     if (elDepth) elDepth.textContent = formatDepth(s.maxDepthM);
     if (elTemp) elTemp.textContent = formatTemp(s.minTempC);
-    if (elHelium && s.totalHeliumCuft != null) {
-      elHelium.textContent = `${Math.round(s.totalHeliumCuft).toLocaleString("en-US")} cuft`;
-    }
     if (elDirCount) elDirCount.textContent = `${s.siteCount} sites`;
 
     if (elFootnote) {
@@ -125,6 +116,10 @@
     const tagsHtml = site.topTags && site.topTags.length
       ? `<div class="popup-tags">${site.topTags.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>`
       : "";
+    const wreckCount = state.wreckCountsByPort.get(site.name) || 0;
+    const wreckLinkHtml = wreckCount > 0
+      ? `<a class="popup-link" href="shipwrecks.html?port=${encodeURIComponent(site.name)}#shipwreck-map">Explore ${wreckCount} ${wreckCount === 1 ? "wreck" : "wrecks"} from ${escapeHtml(site.name)} &rarr;</a>`
+      : "";
 
     return `
       <div class="dive-popup">
@@ -141,6 +136,7 @@
           <div><strong>${formatTemp(site.minTempC)}</strong><span>Min Temp</span></div>
         </div>
         ${tagsHtml}
+        ${wreckLinkHtml}
       </div>
     `;
   }
@@ -157,8 +153,13 @@
 
     const map = L.map(mapEl, {
       scrollWheelZoom: false,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
       worldCopyJump: true,
     });
+    if (typeof window.enableSmoothWheelZoom === "function") {
+      window.enableSmoothWheelZoom(map);
+    }
 
     L.tileLayer(
       "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5h75_1_4242eeac4cf009b4c3fb6d72",
@@ -167,11 +168,24 @@
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         subdomains: "abcd",
         maxZoom: 20,
+        keepBuffer: 4,
+        updateWhenZooming: false,
       }
     ).addTo(map);
 
     const bounds = [];
     const maxMinutes = Math.max(...state.data.sites.map((s) => s.totalMinutes), 60);
+
+    // Track which site popup was open BEFORE Leaflet's preclick auto-closes it
+    let openSiteBeforeClick = null;
+    map.on("preclick", () => {
+      openSiteBeforeClick = null;
+      state.markersById.forEach(({ marker, site }) => {
+        if (marker.isPopupOpen()) {
+          openSiteBeforeClick = site.id;
+        }
+      });
+    });
 
     // Draw smaller markers last so small sites near big ones stay clickable
     const sitesSorted = [...state.data.sites].sort((a, b) => b.totalMinutes - a.totalMinutes);
@@ -193,7 +207,23 @@
         `<strong>${escapeHtml(site.name)}</strong> · ${(site.totalMinutes / 60).toFixed(1)} hrs (${site.diveCount} ${site.diveCount === 1 ? "dive" : "dives"})`,
         { direction: "top", offset: [0, -radius] }
       );
-      marker.bindPopup(buildPopupHtml(site), { maxWidth: 290 });
+      marker.bindPopup(buildPopupHtml(site), {
+        maxWidth: 290,
+        autoPanPaddingTopLeft: L.point(24, 36),
+        autoPanPaddingBottomRight: L.point(24, 24),
+      });
+      marker.off("click");
+      marker.on("click", (e) => {
+        L.DomEvent.stopPropagation(e);
+        const wasOpen = openSiteBeforeClick === site.id || marker.isPopupOpen();
+        openSiteBeforeClick = null;
+        if (wasOpen) {
+          marker.closePopup();
+          focusRegion(state.activeRegion);
+        } else {
+          flyToSiteAndOpenPopup(site, marker);
+        }
+      });
 
       state.markersById.set(site.id, { marker, site });
       bounds.push([site.lat, site.lng]);
@@ -212,13 +242,28 @@
     });
   }
 
-  function focusRegion(regionKey) {
+  function flyToSiteAndOpenPopup(site, marker) {
     if (!state.map) return;
-    if (regionKey === "all" && state.allBounds) {
+    const map = state.map;
+    const targetZoom = Math.max(map.getZoom(), 10);
+    const projected = map.project([site.lat, site.lng], targetZoom);
+    const centerLatLng = map.unproject(L.point(projected.x, projected.y - 80), targetZoom);
+    if (map.getZoom() === targetZoom && map.getCenter().distanceTo(centerLatLng) < 250) {
+      marker.openPopup();
+      return;
+    }
+    map.once("moveend", () => marker.openPopup());
+    map.flyTo(centerLatLng, targetZoom, { duration: 0.7 });
+  }
+
+  function focusRegion(regionKey) {
+    state.activeRegion = regionKey || "all";
+    if (!state.map) return;
+    if (state.activeRegion === "all" && state.allBounds) {
       state.map.flyToBounds(state.allBounds, { padding: [36, 36], duration: 0.8 });
       return;
     }
-    const view = REGION_VIEWS[regionKey];
+    const view = REGION_VIEWS[state.activeRegion];
     if (view) {
       state.map.flyTo(view.center, view.zoom, { duration: 0.8 });
     }
@@ -269,8 +314,7 @@
         if (mapEl) {
           mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        state.map.flyTo([entry.site.lat, entry.site.lng], 10, { duration: 0.85 });
-        window.setTimeout(() => entry.marker.openPopup(), 450);
+        flyToSiteAndOpenPopup(entry.site, entry.marker);
       });
     });
   }
@@ -1011,6 +1055,12 @@
       }
       return;
     }
+
+    (state.data.shipwrecks || []).forEach((w) => {
+      if (w.port) {
+        state.wreckCountsByPort.set(w.port, (state.wreckCountsByPort.get(w.port) || 0) + 1);
+      }
+    });
 
     bindControls();
     renderKPIs();

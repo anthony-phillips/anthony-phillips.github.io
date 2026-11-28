@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Great Lakes Shipwrecks | Phillips Diving LLC</title>
-  <meta name="description" content="Great Lakes shipwrecks dived by Anthony Phillips — dive counts, underwater time spent, minimum temperatures, and depths across Lake Huron, Georgian Bay, and Lake Ontario.">
+  <meta name="description" content="Interactive Great Lakes shipwreck map and logbook by Anthony Phillips — dive ports, offshore wrecks, sinking dates, vessel specs, dive counts, bottom time, and water temperatures.">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-46MB9XW3GZ"></script>
@@ -18,9 +18,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="data/dive-stats.js" defer></script>
   <script src="script.js" defer></script>
   <script src="shipwrecks.js" defer></script>
@@ -59,11 +61,11 @@
           <span class="eyebrow eyebrow--light">Great Lakes Wreck Log</span>
           <h1>Great Lakes Shipwrecks</h1>
           <p class="hero-lead">
-            Cold, clear freshwater preserves centuries of Great Lakes maritime history right in our backyard. Here is every shipwreck I've logged—with dive counts, bottom time, minimum logged temperature, and depth.
+            Cold, clear freshwater preserves centuries of Great Lakes maritime history right in our backyard. Click any harbor pin or port filter below to explore every shipwreck I've logged.
           </p>
         </div>
 
-        <div class="kpi-grid kpi-grid--4" aria-label="Great Lakes shipwreck summary statistics">
+        <div class="kpi-grid" aria-label="Great Lakes shipwreck summary statistics">
           <div class="kpi-card">
             <span class="kpi-value" id="wreck-kpi-count">—</span>
             <span class="kpi-label">Shipwrecks Dived</span>
@@ -84,76 +86,130 @@
       </div>
     </section>
 
-    <!-- Shipwrecks Logbook Section -->
-    <section class="section section--surface">
-      <div class="container">
-        <div class="section-bar">
-          <div class="section-header section-header--compact">
-            <span class="eyebrow">Shipwreck Logbook</span>
-            <h2>Wrecks Explored</h2>
+    <!-- Split-Screen Shipwreck Map & Logbook -->
+    <section id="shipwreck-map" class="section section--surface wreck-explorer">
+      <div class="container container--wide">
+        <div class="wreck-section-head">
+          <div>
+            <h2>Ports &amp; Wrecks Explored</h2>
             <p id="wreck-results-summary">Loading Great Lakes shipwrecks…</p>
           </div>
 
-          <div class="controls-cluster">
-            <div class="unit-switch" role="group" aria-label="View layout">
-              <button type="button" class="toggle-btn is-active" data-view="cards" aria-pressed="true">Cards</button>
-              <button type="button" class="toggle-btn" data-view="table" aria-pressed="false">Table</button>
+          <div class="unit-switch" role="group" aria-label="Measurement units">
+            <button type="button" class="toggle-btn is-active" data-unit="imperial" aria-pressed="true">Imperial (ft / °F)</button>
+            <button type="button" class="toggle-btn" data-unit="metric" aria-pressed="false">Metric (m / °C)</button>
+          </div>
+        </div>
+
+        <div id="wreck-split" class="wreck-split">
+          <!-- Sticky Map Column (Falls back to Top Map on mobile/tablet or when expanded) -->
+          <div class="wreck-map-column">
+            <div class="map-frame map-frame--expandable">
+              <button type="button" id="map-expand-btn" class="map-expand-btn" aria-pressed="false" aria-label="Expand map to full width">
+                <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M15 3v18"></path>
+                  <path d="m8 9 3 3-3 3"></path>
+                </svg>
+                <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M15 3v18"></path>
+                  <path d="m10 15-3-3 3-3"></path>
+                </svg>
+                <span class="map-expand-btn__label">Expand Map</span>
+              </button>
+              <div id="wreck-map" class="dive-map wreck-map-canvas" role="region" aria-label="Interactive map of Great Lakes ports and shipwrecks"></div>
+              <div class="wreck-map-legend">
+                <div class="wreck-map-legend__items">
+                  <span class="legend-item">
+                    <span class="legend-port-dot" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="3"></circle>
+                        <line x1="12" y1="22" x2="12" y2="8"></line>
+                        <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+                      </svg>
+                    </span>
+                    Dive Port
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dot legend-dot--rec"></span>
+                    Sport (&lt; 130 ft)
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dot legend-dot--tech"></span>
+                    Tech (130+ ft)
+                  </span>
+                </div>
+                <span>Offshore wreck locations are approximate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wreck Controls + Cards / Table Column -->
+          <div class="wreck-list-column">
+            <div class="wreck-controls-panel" aria-label="Search, filter, and sort shipwrecks">
+              <div class="wreck-toolbar">
+                <div class="wreck-search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input id="wreck-search" type="search" placeholder="Search wreck, vessel type, port, or lake…" aria-label="Search shipwrecks">
+                </div>
+
+                <div class="wreck-toolbar__right">
+                  <div class="wreck-sort-wrap">
+                    <label for="wreck-sort">Sort</label>
+                    <select id="wreck-sort">
+                      <option value="dives">Most Dives</option>
+                      <option value="time">Most Time Spent</option>
+                      <option value="temp">Coldest Water</option>
+                      <option value="depth">Deepest First</option>
+                      <option value="length">Longest Wreck</option>
+                      <option value="oldest">Oldest Sinking</option>
+                      <option value="recent">Most Recently Dived</option>
+                      <option value="name">Name (A–Z)</option>
+                    </select>
+                  </div>
+
+                  <div class="unit-switch" role="group" aria-label="View layout">
+                    <button type="button" class="toggle-btn is-active" data-view="cards" aria-pressed="true">Cards</button>
+                    <button type="button" class="toggle-btn" data-view="table" aria-pressed="false">Table</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Port Filter Pills (Synced with Map Port Pins) -->
+              <div class="port-bar port-bar--panel">
+                <div id="port-filters" class="region-pills region-pills--compact" role="group" aria-label="Filter shipwrecks by port"></div>
+              </div>
             </div>
 
-            <div class="unit-switch" role="group" aria-label="Measurement units">
-              <button type="button" class="toggle-btn is-active" data-unit="imperial" aria-pressed="true">Imperial (ft / °F)</button>
-              <button type="button" class="toggle-btn" data-unit="metric" aria-pressed="false">Metric (m / °C)</button>
+            <!-- Cards View -->
+            <div id="wreck-grid" class="wreck-grid wreck-grid--split" aria-live="polite"></div>
+
+            <!-- Table View -->
+            <div id="wreck-table-wrap" class="wreck-table-wrap" hidden>
+              <table class="wreck-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Shipwreck</th>
+                    <th scope="col">Port &amp; Lake</th>
+                    <th scope="col" class="num">Dives</th>
+                    <th scope="col" class="num">Time</th>
+                    <th scope="col" class="num">Min Temp</th>
+                    <th scope="col" class="num">Depth</th>
+                    <th scope="col" class="num">3D Model</th>
+                  </tr>
+                </thead>
+                <tbody id="wreck-table-body"></tbody>
+              </table>
+            </div>
+
+            <div id="wreck-empty" class="wreck-empty" hidden>
+              No shipwrecks match your current filter. Try clearing the search or choosing another port.
             </div>
           </div>
-        </div>
-
-        <div class="wreck-toolbar">
-          <div class="wreck-search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="wreck-search" type="search" placeholder="Search shipwreck, port, or lake…" aria-label="Search shipwrecks">
-          </div>
-
-          <div class="wreck-sort-wrap">
-            <label for="wreck-sort">Sort by</label>
-            <select id="wreck-sort">
-              <option value="dives">Most Dives</option>
-              <option value="time">Most Time Spent</option>
-              <option value="temp">Coldest Water</option>
-              <option value="depth">Deepest First</option>
-              <option value="recent">Most Recent</option>
-              <option value="name">Name (A–Z)</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="lake-filters" class="region-pills wreck-filters" role="group" aria-label="Filter shipwrecks by lake"></div>
-
-        <!-- Cards View -->
-        <div id="wreck-grid" class="wreck-grid" aria-live="polite"></div>
-
-        <!-- Table View -->
-        <div id="wreck-table-wrap" class="wreck-table-wrap" hidden>
-          <table class="wreck-table">
-            <thead>
-              <tr>
-                <th scope="col">Shipwreck</th>
-                <th scope="col">Port &amp; Lake</th>
-                <th scope="col" class="num">Dives</th>
-                <th scope="col" class="num">Time Spent</th>
-                <th scope="col" class="num">Min Temp</th>
-                <th scope="col" class="num">Max Depth</th>
-                <th scope="col" class="num">Years</th>
-              </tr>
-            </thead>
-            <tbody id="wreck-table-body"></tbody>
-          </table>
-        </div>
-
-        <div id="wreck-empty" class="wreck-empty" hidden>
-          No shipwrecks match your current filter. Try clearing the search or choosing another lake.
         </div>
 
         <p id="wreck-footnote" class="log-footnote"></p>

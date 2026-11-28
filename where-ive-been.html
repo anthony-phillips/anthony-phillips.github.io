@@ -62,7 +62,7 @@
           <span class="eyebrow eyebrow--light">Dive Log &amp; Travels</span>
           <h1>Where I've Been</h1>
           <p class="hero-lead">
-            From ice-cold Michigan lakes and deep Great Lakes shipwrecks to flooded Missouri mines, Yucatan cenotes, and Caribbean walls—visualized directly from my dive log.
+            Experience is built by practicing and diving in different environments and conditions. From ice-cold Michigan lakes and deep Great Lakes shipwrecks to a flooded Missouri mine, Yucatan cenotes, and Caribbean walls, here is a visualization of my diving experience.
           </p>
         </div>
 
@@ -82,10 +82,6 @@
           <div class="kpi-card">
             <span class="kpi-value" id="kpi-temp">—</span>
             <span class="kpi-label">Coldest Water Logged</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-value" id="kpi-helium">—</span>
-            <span class="kpi-label">Helium Consumed</span>
           </div>
         </div>
       </div>
@@ -115,6 +111,16 @@
             <button type="button" class="pill-btn" data-region="great-lakes">Great Lakes &amp; Midwest</button>
             <button type="button" class="pill-btn" data-region="florida-caribbean">Florida &amp; Caribbean</button>
             <button type="button" class="pill-btn" data-region="cenotes">Yucatan Cenotes</button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <a class="pill-btn pill-btn--link" href="shipwrecks.html#shipwreck-map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="3"></circle>
+                <line x1="12" y1="22" x2="12" y2="8"></line>
+                <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+              </svg>
+              Shipwrecks
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
 
           <div class="map-legend" aria-label="Map legend">
@@ -244,7 +250,7 @@
               <span id="helium-value" class="helium-callout__value">—</span>
             </div>
 
-            <div class="donut-layout donut-layout--gas">
+            <div class="donut-layout">
               <div class="chart-canvas-wrap chart-canvas-wrap--donut">
                 <canvas id="chart-gas" aria-label="Pie chart of overall gas consumption across air, nitrox, 100% O2, and trimix"></canvas>
               </div>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T03:08:41Z",
+  "generatedAt": "2026-11-28T19:41:25Z",
   "summary": {
     "totalDives": 432,
     "totalMinutes": 19102.7,
@@ -75,7 +75,17 @@
       "maxDepthM": 24.02,
       "minTempC": 6.0,
       "firstDate": "2022-06-11",
-      "lastDate": "2026-09-27"
+      "lastDate": "2026-09-27",
+      "sunkDate": "1913-11-09",
+      "sunkLabel": "Nov 9, 1913",
+      "lengthFt": 250,
+      "vesselType": "Steel Package Freighter",
+      "coords": [
+        43.34,
+        -82.45
+      ],
+      "image": "images/wrecks/regina.jpg",
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-regina/"
     },
     {
       "name": "North Star",
@@ -87,7 +97,16 @@
       "maxDepthM": 29.2,
       "minTempC": 6.11,
       "firstDate": "2024-08-24",
-      "lastDate": "2026-05-24"
+      "lastDate": "2026-05-24",
+      "sunkDate": "1908-11-25",
+      "sunkLabel": "Nov 25, 1908",
+      "lengthFt": 312,
+      "vesselType": "Steel Package Freighter",
+      "coords": [
+        43.4,
+        -82.44
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-north-star/"
     },
     {
       "name": "New York",
@@ -99,7 +118,16 @@
       "maxDepthM": 36.26,
       "minTempC": 4.8,
       "firstDate": "2024-05-19",
-      "lastDate": "2025-08-02"
+      "lastDate": "2025-08-02",
+      "sunkDate": "1876-10-13",
+      "sunkLabel": "Oct 13, 1876",
+      "lengthFt": 200,
+      "vesselType": "Wooden Propeller Steamer",
+      "coords": [
+        43.6,
+        -82.47
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-new-york/"
     },
     {
       "name": "Colonel A.B. Williams",
@@ -111,7 +139,16 @@
       "maxDepthM": 25.4,
       "minTempC": 3.89,
       "firstDate": "2024-05-19",
-      "lastDate": "2025-08-02"
+      "lastDate": "2025-08-02",
+      "sunkDate": "1864-01-01",
+      "sunkLabel": "1864",
+      "lengthFt": 110,
+      "vesselType": "Wooden Schooner",
+      "coords": [
+        43.61,
+        -82.51
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-col-a-b-williams/"
     },
     {
       "name": "Manasoo",
@@ -123,7 +160,16 @@
       "maxDepthM": 62.94,
       "minTempC": 3.33,
       "firstDate": "2025-08-23",
-      "lastDate": "2026-08-09"
+      "lastDate": "2026-08-09",
+      "sunkDate": "1928-09-15",
+      "sunkLabel": "Sep 15, 1928",
+      "lengthFt": 178,
+      "vesselType": "Steel Passenger & Freight Steamer",
+      "coords": [
+        44.87,
+        -80.82
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-manasoo/"
     },
     {
       "name": "Storm Spirit",
@@ -135,7 +181,16 @@
       "maxDepthM": 28.28,
       "minTempC": 5.0,
       "firstDate": "2022-06-12",
-      "lastDate": "2025-08-02"
+      "lastDate": "2025-08-02",
+      "sunkDate": "1864-08-10",
+      "sunkLabel": "Aug 10, 1864",
+      "lengthFt": 115,
+      "vesselType": "Wooden Schooner",
+      "coords": [
+        43.48,
+        -82.47
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-storm-spirit/"
     },
     {
       "name": "Sport",
@@ -147,7 +202,16 @@
       "maxDepthM": 14.18,
       "minTempC": 5.56,
       "firstDate": "2022-06-11",
-      "lastDate": "2026-05-03"
+      "lastDate": "2026-05-03",
+      "sunkDate": "1920-12-13",
+      "sunkLabel": "Dec 13, 1920",
+      "lengthFt": 55,
+      "vesselType": "Iron/Steel Tugboat",
+      "coords": [
+        43.26,
+        -82.46
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-sport-tug/"
     },
     {
       "name": "Florida",
@@ -159,7 +223,15 @@
       "maxDepthM": 60.52,
       "minTempC": 2.78,
       "firstDate": "2024-06-26",
-      "lastDate": "2026-06-05"
+      "lastDate": "2026-06-05",
+      "sunkDate": "1897-05-20",
+      "sunkLabel": "May 20, 1897",
+      "lengthFt": 271,
+      "vesselType": "Wooden Package Freighter",
+      "coords": [
+        45.3,
+        -83.28
+      ]
     },
     {
       "name": "Niagara II",
@@ -171,7 +243,15 @@
       "maxDepthM": 27.9,
       "minTempC": 4.0,
       "firstDate": "2022-07-09",
-      "lastDate": "2024-08-31"
+      "lastDate": "2024-08-31",
+      "sunkDate": "1999-05-15",
+      "sunkLabel": "May 15, 1999",
+      "lengthFt": 182,
+      "vesselType": "Steel Sandsucker (Artificial Reef)",
+      "coords": [
+        45.25,
+        -81.6
+      ]
     },
     {
       "name": "Morrell Stern",
@@ -183,7 +263,15 @@
       "maxDepthM": 66.84,
       "minTempC": 3.89,
       "firstDate": "2024-06-19",
-      "lastDate": "2025-06-28"
+      "lastDate": "2025-06-28",
+      "sunkDate": "1966-11-29",
+      "sunkLabel": "Nov 29, 1966",
+      "lengthFt": 603,
+      "vesselType": "Steel Lake Freighter (Stern)",
+      "coords": [
+        44.33,
+        -82.81
+      ]
     },
     {
       "name": "Morrell Bow",
@@ -195,7 +283,15 @@
       "maxDepthM": 58.0,
       "minTempC": 3.89,
       "firstDate": "2024-06-12",
-      "lastDate": "2025-07-13"
+      "lastDate": "2025-07-13",
+      "sunkDate": "1966-11-29",
+      "sunkLabel": "Nov 29, 1966",
+      "lengthFt": 603,
+      "vesselType": "Steel Lake Freighter (Bow)",
+      "coords": [
+        44.26,
+        -82.83
+      ]
     },
     {
       "name": "Typo",
@@ -207,7 +303,16 @@
       "maxDepthM": 57.85,
       "minTempC": 3.89,
       "firstDate": "2024-06-26",
-      "lastDate": "2025-08-29"
+      "lastDate": "2025-08-29",
+      "sunkDate": "1899-10-14",
+      "sunkLabel": "Oct 14, 1899",
+      "lengthFt": 138,
+      "vesselType": "Wooden Three-Masted Schooner",
+      "coords": [
+        45.29,
+        -83.32
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-typo/"
     },
     {
       "name": "Cornelia B. Windiate",
@@ -219,7 +324,15 @@
       "maxDepthM": 52.24,
       "minTempC": 2.78,
       "firstDate": "2025-08-30",
-      "lastDate": "2026-06-06"
+      "lastDate": "2026-06-06",
+      "sunkDate": "1875-11-27",
+      "sunkLabel": "Nov 27, 1875",
+      "lengthFt": 138,
+      "vesselType": "Wooden Three-Masted Schooner",
+      "coords": [
+        45.33,
+        -83.22
+      ]
     },
     {
       "name": "Norman",
@@ -231,7 +344,15 @@
       "maxDepthM": 60.75,
       "minTempC": 2.78,
       "firstDate": "2025-08-31",
-      "lastDate": "2026-06-07"
+      "lastDate": "2026-06-07",
+      "sunkDate": "1895-05-30",
+      "sunkLabel": "May 30, 1895",
+      "lengthFt": 296,
+      "vesselType": "Steel Bulk Freighter",
+      "coords": [
+        45.31,
+        -83.28
+      ]
     },
     {
       "name": "Dunderberg",
@@ -243,7 +364,16 @@
       "maxDepthM": 45.2,
       "minTempC": 4.8,
       "firstDate": "2023-06-14",
-      "lastDate": "2024-07-31"
+      "lastDate": "2024-07-31",
+      "sunkDate": "1868-08-13",
+      "sunkLabel": "Aug 13, 1868",
+      "lengthFt": 172,
+      "vesselType": "Wooden Three-Masted Schooner",
+      "coords": [
+        43.93,
+        -82.56
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-dunderberg/"
     },
     {
       "name": "Glenorchy",
@@ -255,7 +385,16 @@
       "maxDepthM": 37.55,
       "minTempC": 5.6,
       "firstDate": "2024-07-31",
-      "lastDate": "2026-08-05"
+      "lastDate": "2026-08-05",
+      "sunkDate": "1924-10-26",
+      "sunkLabel": "Oct 26, 1924",
+      "lengthFt": 356,
+      "vesselType": "Steel Bulk Freighter",
+      "coords": [
+        43.81,
+        -82.53
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-glenorchy/"
     },
     {
       "name": "Arabia",
@@ -267,7 +406,16 @@
       "maxDepthM": 32.9,
       "minTempC": 4.0,
       "firstDate": "2022-07-10",
-      "lastDate": "2024-08-31"
+      "lastDate": "2024-08-31",
+      "sunkDate": "1884-10-05",
+      "sunkLabel": "Oct 5, 1884",
+      "lengthFt": 135,
+      "vesselType": "Wooden Three-Masted Barque",
+      "coords": [
+        45.31,
+        -81.67
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-arabia/"
     },
     {
       "name": "Forest City",
@@ -279,7 +427,16 @@
       "maxDepthM": 46.06,
       "minTempC": 4.0,
       "firstDate": "2022-07-10",
-      "lastDate": "2024-08-31"
+      "lastDate": "2024-08-31",
+      "sunkDate": "1904-06-05",
+      "sunkLabel": "Jun 1904",
+      "lengthFt": 213,
+      "vesselType": "Wooden Bulk Freighter",
+      "coords": [
+        45.32,
+        -81.56
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-forest-city/"
     },
     {
       "name": "Eliza H. Strong",
@@ -291,7 +448,16 @@
       "maxDepthM": 7.9,
       "minTempC": 7.22,
       "firstDate": "2022-08-07",
-      "lastDate": "2026-05-03"
+      "lastDate": "2026-05-03",
+      "sunkDate": "1904-10-25",
+      "sunkLabel": "Oct 25, 1904",
+      "lengthFt": 205,
+      "vesselType": "Wooden Bulk Freighter",
+      "coords": [
+        43.26,
+        -82.51
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/eliza-strong/"
     },
     {
       "name": "Clifton",
@@ -303,7 +469,16 @@
       "maxDepthM": 49.53,
       "minTempC": 5.0,
       "firstDate": "2025-07-26",
-      "lastDate": "2025-07-26"
+      "lastDate": "2025-07-26",
+      "sunkDate": "1924-09-22",
+      "sunkLabel": "Sep 22, 1924",
+      "lengthFt": 308,
+      "vesselType": "Steel Whaleback Steamer",
+      "coords": [
+        44.36,
+        -82.57
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-clifton/"
     },
     {
       "name": "Sidewheeler Detroit",
@@ -315,7 +490,15 @@
       "maxDepthM": 59.38,
       "minTempC": 3.89,
       "firstDate": "2025-08-13",
-      "lastDate": "2025-08-13"
+      "lastDate": "2025-08-13",
+      "sunkDate": "1854-05-25",
+      "sunkLabel": "May 25, 1854",
+      "lengthFt": 157,
+      "vesselType": "Wooden Sidewheel Steamer",
+      "coords": [
+        44.18,
+        -82.68
+      ]
     },
     {
       "name": "Minnedosa",
@@ -327,7 +510,15 @@
       "maxDepthM": 61.08,
       "minTempC": 3.33,
       "firstDate": "2026-06-03",
-      "lastDate": "2026-06-03"
+      "lastDate": "2026-06-03",
+      "sunkDate": "1905-10-20",
+      "sunkLabel": "Oct 20, 1905",
+      "lengthFt": 245,
+      "vesselType": "Wooden Four-Masted Schooner-Barge",
+      "coords": [
+        44.0,
+        -82.52
+      ]
     },
     {
       "name": "Metropole",
@@ -339,7 +530,16 @@
       "maxDepthM": 46.14,
       "minTempC": 4.0,
       "firstDate": "2024-06-05",
-      "lastDate": "2024-06-05"
+      "lastDate": "2024-06-05",
+      "sunkDate": "1903-08-08",
+      "sunkLabel": "Aug 8, 1903",
+      "lengthFt": 118,
+      "vesselType": "Wooden Steambarge",
+      "coords": [
+        44.14,
+        -82.84
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-metropole/"
     },
     {
       "name": "Philadelphia",
@@ -351,7 +551,16 @@
       "maxDepthM": 34.57,
       "minTempC": 5.0,
       "firstDate": "2023-07-12",
-      "lastDate": "2023-07-12"
+      "lastDate": "2023-07-12",
+      "sunkDate": "1893-11-07",
+      "sunkLabel": "Nov 7, 1893",
+      "lengthFt": 236,
+      "vesselType": "Wooden Package Freighter",
+      "coords": [
+        44.07,
+        -82.72
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-philadelphia/"
     },
     {
       "name": "Lyman M. Davis",
@@ -363,7 +572,15 @@
       "maxDepthM": 41.12,
       "minTempC": 4.44,
       "firstDate": "2026-08-15",
-      "lastDate": "2026-08-15"
+      "lastDate": "2026-08-15",
+      "sunkDate": "1934-06-26",
+      "sunkLabel": "Jun 26, 1934",
+      "lengthFt": 116,
+      "vesselType": "Wooden Two-Masted Schooner",
+      "coords": [
+        43.6,
+        -79.42
+      ]
     },
     {
       "name": "The Tugs",
@@ -375,7 +592,16 @@
       "maxDepthM": 11.13,
       "minTempC": 13.0,
       "firstDate": "2022-07-09",
-      "lastDate": "2022-07-09"
+      "lastDate": "2022-07-09",
+      "sunkDate": "1927-11-01",
+      "sunkLabel": "1927 (Alice G.)",
+      "lengthFt": 67,
+      "vesselType": "Historic Steam Tugs",
+      "coords": [
+        45.256,
+        -81.664
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-alice-g/"
     },
     {
       "name": "F. B. Gardner",
@@ -387,7 +613,16 @@
       "maxDepthM": 15.76,
       "minTempC": 8.89,
       "firstDate": "2025-07-16",
-      "lastDate": "2025-07-16"
+      "lastDate": "2025-07-16",
+      "sunkDate": "1904-09-15",
+      "sunkLabel": "Sep 15, 1904",
+      "lengthFt": 177,
+      "vesselType": "Wooden Schooner-Barge",
+      "coords": [
+        43.52,
+        -82.53
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-f-b-gardner/"
     },
     {
       "name": "Mary Alice B.",
@@ -399,7 +634,16 @@
       "maxDepthM": 25.45,
       "minTempC": 6.11,
       "firstDate": "2025-05-24",
-      "lastDate": "2025-05-24"
+      "lastDate": "2025-05-24",
+      "sunkDate": "1975-09-05",
+      "sunkLabel": "Sep 5, 1975",
+      "lengthFt": 62,
+      "vesselType": "Steel Tugboat",
+      "coords": [
+        43.37,
+        -82.44
+      ],
+      "learnMoreUrl": "https://3dshipwrecks.org/shipwreck-mary-alice-b/"
     }
   ],
   "sites": [

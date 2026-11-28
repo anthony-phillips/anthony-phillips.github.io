@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT_DIR = REPO_ROOT / "context"
+DEFAULT_WRECK_META = REPO_ROOT / "tools" / "shipwrecks_meta.json"
 DEFAULT_JSON_OUT = REPO_ROOT / "data" / "dive-stats.json"
 DEFAULT_JS_OUT = REPO_ROOT / "data" / "dive-stats.js"
 
@@ -564,23 +565,34 @@ def parse_ssrf(input_path: Path) -> dict:
             }
         )
 
+    # Load optional curated shipwreck metadata (sinking date, length, type, coords, image, link)
+    wreck_meta: dict[str, dict] = {}
+    if DEFAULT_WRECK_META.exists():
+        raw_meta = json.loads(DEFAULT_WRECK_META.read_text(encoding="utf-8"))
+        for k, v in raw_meta.items():
+            if not k.startswith("_") and isinstance(v, dict):
+                wreck_meta[k.lower()] = v
+
     # Finalize sorted Great Lakes shipwrecks list
     shipwrecks_out = []
     for ws in sorted(wreck_stats.values(), key=lambda x: (-x["diveCount"], -x["totalMinutes"], x["name"])):
-        shipwrecks_out.append(
-            {
-                "name": ws["name"],
-                "lake": ws["lakes"].most_common(1)[0][0] if ws["lakes"] else "Great Lakes",
-                "port": ws["ports"].most_common(1)[0][0] if ws["ports"] else "",
-                "diveCount": ws["diveCount"],
-                "totalMinutes": round(ws["totalMinutes"], 1),
-                "totalHours": round(ws["totalMinutes"] / 60.0, 2),
-                "maxDepthM": ws["maxDepthM"],
-                "minTempC": ws["minTempC"],
-                "firstDate": ws["firstDate"],
-                "lastDate": ws["lastDate"],
-            }
-        )
+        meta = wreck_meta.get(ws["name"].lower(), {})
+        entry = {
+            "name": ws["name"],
+            "lake": ws["lakes"].most_common(1)[0][0] if ws["lakes"] else "Great Lakes",
+            "port": ws["ports"].most_common(1)[0][0] if ws["ports"] else "",
+            "diveCount": ws["diveCount"],
+            "totalMinutes": round(ws["totalMinutes"], 1),
+            "totalHours": round(ws["totalMinutes"] / 60.0, 2),
+            "maxDepthM": ws["maxDepthM"],
+            "minTempC": ws["minTempC"],
+            "firstDate": ws["firstDate"],
+            "lastDate": ws["lastDate"],
+        }
+        for field in ("sunkDate", "sunkLabel", "lengthFt", "vesselType", "coords", "image", "learnMoreUrl"):
+            if meta.get(field) not in (None, ""):
+                entry[field] = meta[field]
+        shipwrecks_out.append(entry)
 
     # Finalize gas consumption breakdown
     gas_categories = {}
