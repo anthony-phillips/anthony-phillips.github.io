@@ -48,6 +48,52 @@ SITE_COUNTRY_OVERRIDES: dict[str, str] = {
     "presque isle": "USA",
 }
 
+# Great Lakes dive ports mapped to their lake/basin for shipwreck extraction.
+# Add new Great Lakes ports here if you dive wrecks from a new harbor.
+GREAT_LAKES_SITE_LAKES: dict[str, str] = {
+    "port sanilac": "Lake Huron",
+    "harbor beach": "Lake Huron",
+    "port austin": "Lake Huron",
+    "grind stone city": "Lake Huron",
+    "presque isle": "Lake Huron",
+    "alpena": "Lake Huron",
+    "rogers city": "Lake Huron",
+    "lexington": "Lake Huron",
+    "tobermory": "Georgian Bay (Lake Huron)",
+    "wiarton": "Georgian Bay (Lake Huron)",
+    "toronto": "Lake Ontario",
+    "kingston": "Lake Ontario",
+    "brockville": "St. Lawrence River",
+    "st. ignace": "Straits of Mackinac",
+    "mackinaw city": "Straits of Mackinac",
+    "munising": "Lake Superior",
+    "whitefish point": "Lake Superior",
+    "marquette": "Lake Superior",
+    "isle royale": "Lake Superior",
+    "milwaukee": "Lake Michigan",
+    "ludington": "Lake Michigan",
+    "traverse city": "Lake Michigan",
+    "erie": "Lake Erie",
+    "cleveland": "Lake Erie",
+}
+
+# Dive log tags that describe conditions/landmarks rather than shipwrecks
+NON_WRECK_TAGS: set[str] = {
+    "malfunction",
+    "big tub lighthouse",
+    "penetration",
+    "low visibility",
+    "narcosis",
+    "training",
+    "solo",
+    "night",
+    "ice",
+    "cave",
+    "drift",
+    "shore",
+    "boat",
+}
+
 
 def parse_number(value: str | None) -> float | None:
     if not value:
@@ -387,8 +433,9 @@ def parse_ssrf(input_path: Path) -> dict:
             }
         )
 
-    # 3. Resolve water type for every dive & aggregate per site
+    # 3. Resolve water type for every dive, aggregate per site & Great Lakes shipwrecks
     site_stats: dict[str, dict] = {}
+    wreck_stats: dict[str, dict] = {}
     dives_compact: list[dict] = []
 
     for d in raw_dives:
@@ -416,6 +463,46 @@ def parse_ssrf(input_path: Path) -> dict:
                 "siteId": site_id or None,
             }
         )
+
+        # Aggregate Great Lakes shipwrecks from dive tags on Great Lakes sites
+        lake_name = GREAT_LAKES_SITE_LAKES.get(site_name_lower)
+        if lake_name and d["tags"]:
+            for tag in d["tags"]:
+                if tag.lower() in NON_WRECK_TAGS:
+                    continue
+                if tag not in wreck_stats:
+                    wreck_stats[tag] = {
+                        "name": tag,
+                        "lakes": Counter(),
+                        "ports": Counter(),
+                        "diveCount": 0,
+                        "totalMinutes": 0.0,
+                        "maxDepthM": None,
+                        "minTempC": None,
+                        "firstDate": d["date"],
+                        "lastDate": d["date"],
+                    }
+                ws = wreck_stats[tag]
+                ws["lakes"][lake_name] += 1
+                ws["ports"][site_info["name"]] += 1
+                ws["diveCount"] += 1
+                ws["totalMinutes"] = round(ws["totalMinutes"] + d["durationMin"], 2)
+                if d["maxDepthM"] is not None:
+                    ws["maxDepthM"] = (
+                        d["maxDepthM"]
+                        if ws["maxDepthM"] is None
+                        else max(ws["maxDepthM"], d["maxDepthM"])
+                    )
+                if d["minTempC"] is not None:
+                    ws["minTempC"] = (
+                        d["minTempC"]
+                        if ws["minTempC"] is None
+                        else min(ws["minTempC"], d["minTempC"])
+                    )
+                if d["date"] and (not ws["firstDate"] or d["date"] < ws["firstDate"]):
+                    ws["firstDate"] = d["date"]
+                if d["date"] and (not ws["lastDate"] or d["date"] > ws["lastDate"]):
+                    ws["lastDate"] = d["date"]
 
         if site_info and site_info["lat"] is not None and site_info["lng"] is not None:
             if site_id not in site_stats:
@@ -477,6 +564,24 @@ def parse_ssrf(input_path: Path) -> dict:
             }
         )
 
+    # Finalize sorted Great Lakes shipwrecks list
+    shipwrecks_out = []
+    for ws in sorted(wreck_stats.values(), key=lambda x: (-x["diveCount"], -x["totalMinutes"], x["name"])):
+        shipwrecks_out.append(
+            {
+                "name": ws["name"],
+                "lake": ws["lakes"].most_common(1)[0][0] if ws["lakes"] else "Great Lakes",
+                "port": ws["ports"].most_common(1)[0][0] if ws["ports"] else "",
+                "diveCount": ws["diveCount"],
+                "totalMinutes": round(ws["totalMinutes"], 1),
+                "totalHours": round(ws["totalMinutes"] / 60.0, 2),
+                "maxDepthM": ws["maxDepthM"],
+                "minTempC": ws["minTempC"],
+                "firstDate": ws["firstDate"],
+                "lastDate": ws["lastDate"],
+            }
+        )
+
     # Finalize gas consumption breakdown
     gas_categories = {}
     for cat in ("air", "nitrox", "O2", "trimix"):
@@ -527,6 +632,7 @@ def parse_ssrf(input_path: Path) -> dict:
             "lastDiveDate": max(all_dates) if all_dates else None,
         },
         "gasConsumption": gas_consumption,
+        "shipwrecks": shipwrecks_out,
         "sites": sites_out,
         "dives": dives_compact,
     }
@@ -624,6 +730,10 @@ def main() -> None:
         f"  Total Helium:    {g['totalHeliumCuft']:.1f} cuft "
         f"({g['measuredHeliumCuft']:.1f} measured + {g['estimatedHeliumCuft']:.1f} est.)"
     )
+    wrecks = data["shipwrecks"]
+    wreck_dives = sum(w["diveCount"] for w in wrecks)
+    wreck_hours = sum(w["totalMinutes"] for w in wrecks) / 60.0
+    print(f"  GL Shipwrecks:   {len(wrecks)} wrecks ({wreck_dives} dives, {wreck_hours:.1f} hrs)")
     print(f"Wrote {json_out} and {js_out}")
 
 

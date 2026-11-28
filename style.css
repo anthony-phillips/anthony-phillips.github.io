@@ -820,6 +820,10 @@ p:last-child {
   margin-top: 2.25rem;
 }
 
+.kpi-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .kpi-card {
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -1476,6 +1480,271 @@ p:last-child {
 }
 
 /* ==========================================================================
+   Great Lakes Shipwrecks Page
+   ========================================================================== */
+
+.controls-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.wreck-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.wreck-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.wreck-search-wrap svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--text-500);
+  pointer-events: none;
+}
+
+.wreck-search-wrap input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--text-900);
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.95rem 0.62rem 2.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wreck-search-wrap input:focus {
+  outline: none;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(22, 106, 135, 0.14);
+}
+
+.wreck-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-500);
+}
+
+.wreck-sort-wrap select {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+
+.wreck-filters {
+  margin-bottom: 1.5rem;
+}
+
+.wreck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.wreck-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.35rem 1.45rem;
+}
+
+.wreck-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wreck-card__top h3 {
+  font-size: 1.15rem;
+  color: var(--navy-900);
+  margin-bottom: 0.2rem;
+}
+
+.wreck-card__location {
+  font-size: 0.83rem;
+  color: var(--text-500);
+}
+
+.wreck-badge {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.wreck-badge--tech {
+  color: var(--flag-red);
+  background-color: var(--flag-red-soft);
+  border: 1px solid rgba(196, 30, 58, 0.22);
+}
+
+.wreck-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.wreck-metric {
+  background-color: var(--surface-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.75rem;
+}
+
+.wreck-metric--cold {
+  background-color: #eef6fc;
+  border-color: #c5dff2;
+}
+
+.wreck-metric__val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+.wreck-metric--cold .wreck-metric__val {
+  color: #0b3b75;
+}
+
+.wreck-metric__lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-500);
+  margin-top: 0.1rem;
+}
+
+.wreck-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.3rem;
+}
+
+.wreck-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--surface-100);
+  overflow: hidden;
+}
+
+.wreck-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal-600) 0%, var(--navy-800) 100%);
+}
+
+.wreck-years {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-500);
+  white-space: nowrap;
+}
+
+/* Shipwrecks Table View */
+.wreck-table-wrap {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.wreck-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.wreck-table th,
+.wreck-table td {
+  padding: 0.85rem 1.05rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.wreck-table th {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-500);
+  background-color: var(--surface-50);
+}
+
+.wreck-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wreck-table tbody tr:hover {
+  background-color: var(--surface-50);
+}
+
+.wreck-table th.num,
+.wreck-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wreck-table__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wreck-table .muted {
+  color: var(--text-500);
+}
+
+.wreck-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--white);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-500);
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
@@ -1599,12 +1868,20 @@ p:last-child {
     grid-template-columns: 1fr;
   }
 
-  .kpi-grid {
+  .wreck-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-grid,
+  .kpi-grid--4 {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
 }
 
 @media (max-width: 720px) {
+  .wreck-grid {
+    grid-template-columns: 1fr;
+  }
   .dive-map {
     height: 380px;
   }

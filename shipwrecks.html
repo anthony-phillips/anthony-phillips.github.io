@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Great Lakes Shipwrecks | Phillips Diving LLC</title>
+  <meta name="description" content="Great Lakes shipwrecks dived by Anthony Phillips — dive counts, underwater time spent, minimum temperatures, and depths across Lake Huron, Georgian Bay, and Lake Ontario.">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46MB9XW3GZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-46MB9XW3GZ');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+  <script src="data/dive-stats.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="shipwrecks.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Phillips Diving LLC Home">
+        <img class="brand-logo" src="images/logo_name_transparent_TM.png" alt="Phillips Diving">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About Me</a>
+        <a class="nav-link" href="where-ive-been.html">Where I've Been</a>
+        <a class="nav-link" href="shipwrecks.html" aria-current="page">Shipwrecks</a>
+        <a class="btn btn--primary nav-cta" href="about.html#contact">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="hero hero--page">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow--light">Great Lakes Wreck Log</span>
+          <h1>Great Lakes Shipwrecks</h1>
+          <p class="hero-lead">
+            Cold, clear freshwater preserves centuries of Great Lakes maritime history right in our backyard. Here is every shipwreck I've logged—with dive counts, bottom time, minimum logged temperature, and depth.
+          </p>
+        </div>
+
+        <div class="kpi-grid kpi-grid--4" aria-label="Great Lakes shipwreck summary statistics">
+          <div class="kpi-card">
+            <span class="kpi-value" id="wreck-kpi-count">—</span>
+            <span class="kpi-label">Shipwrecks Dived</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="wreck-kpi-dives">—</span>
+            <span class="kpi-label">Total Wreck Dives</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="wreck-kpi-time">—</span>
+            <span class="kpi-label">Time Spent on Wrecks</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="wreck-kpi-coldest">—</span>
+            <span class="kpi-label">Coldest Wreck Temp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipwrecks Logbook Section -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-bar">
+          <div class="section-header section-header--compact">
+            <span class="eyebrow">Shipwreck Logbook</span>
+            <h2>Wrecks Explored</h2>
+            <p id="wreck-results-summary">Loading Great Lakes shipwrecks…</p>
+          </div>
+
+          <div class="controls-cluster">
+            <div class="unit-switch" role="group" aria-label="View layout">
+              <button type="button" class="toggle-btn is-active" data-view="cards" aria-pressed="true">Cards</button>
+              <button type="button" class="toggle-btn" data-view="table" aria-pressed="false">Table</button>
+            </div>
+
+            <div class="unit-switch" role="group" aria-label="Measurement units">
+              <button type="button" class="toggle-btn is-active" data-unit="imperial" aria-pressed="true">Imperial (ft / °F)</button>
+              <button type="button" class="toggle-btn" data-unit="metric" aria-pressed="false">Metric (m / °C)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wreck-toolbar">
+          <div class="wreck-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="wreck-search" type="search" placeholder="Search shipwreck, port, or lake…" aria-label="Search shipwrecks">
+          </div>
+
+          <div class="wreck-sort-wrap">
+            <label for="wreck-sort">Sort by</label>
+            <select id="wreck-sort">
+              <option value="dives">Most Dives</option>
+              <option value="time">Most Time Spent</option>
+              <option value="temp">Coldest Water</option>
+              <option value="depth">Deepest First</option>
+              <option value="recent">Most Recent</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="lake-filters" class="region-pills wreck-filters" role="group" aria-label="Filter shipwrecks by lake"></div>
+
+        <!-- Cards View -->
+        <div id="wreck-grid" class="wreck-grid" aria-live="polite"></div>
+
+        <!-- Table View -->
+        <div id="wreck-table-wrap" class="wreck-table-wrap" hidden>
+          <table class="wreck-table">
+            <thead>
+              <tr>
+                <th scope="col">Shipwreck</th>
+                <th scope="col">Port &amp; Lake</th>
+                <th scope="col" class="num">Dives</th>
+                <th scope="col" class="num">Time Spent</th>
+                <th scope="col" class="num">Min Temp</th>
+                <th scope="col" class="num">Max Depth</th>
+                <th scope="col" class="num">Years</th>
+              </tr>
+            </thead>
+            <tbody id="wreck-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="wreck-empty" class="wreck-empty" hidden>
+          No shipwrecks match your current filter. Try clearing the search or choosing another lake.
+        </div>
+
+        <p id="wreck-footnote" class="log-footnote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-emblem">
+            <img src="images/logo_transparent_TM.png" alt="Phillips Diving Octopus Logo">
+          </div>
+          <div>
+            <div class="footer-brand-name">Phillips Diving LLC</div>
+            <p>Livonia &amp; Southeast Michigan · Technical, Great Lakes Shipwreck &amp; Community Diving.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="where-ive-been.html">Where I've Been</a></li>
+              <li><a href="shipwrecks.html">Great Lakes Shipwrecks</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:anthony@phillipsdiving.com">anthony@phillipsdiving.com</a></li>
+              <li><a href="https://motorcityscuba.com/staff/anthony-phillips" target="_blank" rel="noopener noreferrer">Motor City Scuba Profile</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Phillips Diving LLC. All rights reserved.</span>
+        <span>Affiliated Divemaster with Motor City Scuba · Not open to private jobs.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

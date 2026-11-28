@@ -1,6 +1,6 @@
 # Dive Log Processing Tools
 
-This folder contains scripts for turning an exported Subsurface (`.ssrf`) dive log into the lightweight, privacy-safe dataset used by the **Where I've Been** page (`where-ive-been.html`).
+This folder contains scripts for turning an exported Subsurface (`.ssrf`) dive log into the lightweight, privacy-safe dataset used by the **Where I've Been** (`where-ive-been.html`) and **Great Lakes Shipwrecks** (`shipwrecks.html`) pages.
 
 ## Why Pre-Process?
 Raw Subsurface `.ssrf` files can be 10+ MB (hundreds of thousands of per-second dive computer samples) and contain personal details like buddy names, notes, and dive computer serial numbers. Running the script strips all private details and shrinks the file down to ~40 KB so the site loads instantly on GitHub Pages.
@@ -25,5 +25,6 @@ python3 tools/process_divelog.py /path/to/your-new-log.ssrf
    - `data/dive-stats.js` (browser-ready bundle loaded by `where-ive-been.html`)
 4. Commit and push the updated `data/` files to publish the refreshed map and charts.
 
-## Customizing Water Types (Freshwater vs. Saltwater)
-The script automatically reads salinity logged in Subsurface (`>= 1015 g/l` = saltwater, `< 1015 g/l` = freshwater) and infers missing values from other dives at the same site. If you visit a new ocean/saltwater site where your dive computer did not record salinity, add the site name to `SITE_WATER_TYPE_OVERRIDES` near the top of `tools/process_divelog.py` and re-run the script.
+## Customizing Water Types & Great Lakes Shipwrecks
+- **Freshwater vs. Saltwater**: The script automatically reads salinity logged in Subsurface (`>= 1015 g/l` = saltwater, `< 1015 g/l` = freshwater) and infers missing values from other dives at the same site. If you visit a new ocean/saltwater site where your dive computer did not record salinity, add the site name to `SITE_WATER_TYPE_OVERRIDES` near the top of `tools/process_divelog.py` and re-run the script.
+- **Great Lakes Shipwrecks**: Wreck stats are aggregated from dive tags on Great Lakes dive sites listed in `GREAT_LAKES_SITE_LAKES`, excluding non-wreck condition/landmark tags in `NON_WRECK_TAGS`. Add any new Great Lakes harbor or non-wreck tag to those constants in `tools/process_divelog.py` as needed.
